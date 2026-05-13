@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FitPlatformPro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>FitPlatformPro</h1>
+        <p><a href="/about">About this app</a></p>
+
+        <div class="card">
+            <h2>Log a workout</h2>
+
+            <form method="post">
+                <label>Workout</label>
+                <input type="text" name="workout" required>
+
+                <label>Department</label>
+                <input type="text" name="department">
+
+                <label>Energy Level</label>
+                <select name="energy_level">
+                    <option value="">Select</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <button type="submit">Log Workout</button>
+            </form>
+
+            <p class="message">{{ message }}</p>
+        </div>
+
+        <div class="card">
+            <h2>All workouts</h2>
+
+            {% for row in rows %}
+                <div class="item">
+                    <b>{{ row[0] }}</b><br>
+                    Department: {{ row[1] or '-' }}<br>
+                    Energy: {{ row[2] or '-' }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
